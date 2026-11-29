@@ -70,7 +70,6 @@ public class RobotHardware {
         frontRightDrive = this.getDcMotor("frontRight");
         backLeftDrive = this.getDcMotor("backLeft");
         backRightDrive = this.getDcMotor("backRight");
-        spendexerWheel = this.getServo(opMode.hardwareMap.appContext.getString(R.string.pollen_servo));
         spinner1 = this.getDcMotor("spinner");
         // set up imu
         imu = getImu("imu");
@@ -88,7 +87,6 @@ public class RobotHardware {
         backRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
         backRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
         spinner1.setDirection(DcMotorSimple.Direction.REVERSE);
-        spendexerWheel.setDirection(Servo.Direction.FORWARD);
 
         frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -124,16 +122,18 @@ public class RobotHardware {
     }
 
     public void setPollenWheelPosition(double angle) {
-        spendexerWheel.setPosition((angle - 180) / 360);
+//        spendexerWheel.setPosition((angle - 180) / 360);
+        return;
     }
 
     public double getPollenWheelPosition(){
-        double rawPosition = spendexerWheel.getPosition();
-        double _360degPosition = rawPosition * 360;
-        double _180degPosition;
-        _180degPosition = _360degPosition - 180;
-
-        return _180degPosition;
+//        double rawPosition = spendexerWheel.getPosition();
+//        double _360degPosition = rawPosition * 360;
+//        double _180degPosition;
+//        _180degPosition = _360degPosition - 180;
+//
+//        return _180degPosition;
+        return 0;
     }
 
     public void driveRobot(double drive, double turn) {

@@ -29,6 +29,7 @@ public class TeleOp extends RobotOpMode {
         } catch (RobotHardwareInitializationFailed e) {
             telemetryPrinter.error(e, true);
         }
+        telemetryPrinter.print("a");
     }
 
     @Override
