@@ -26,4 +26,7 @@
     <string name="ready">Ready</string>
     <string name="starting_contactchameleon">Loading copyright info...</string>
     <string name="stopping_contactchameleon">Thank you for using Coeymans Chameleons Robot Controller!</string>
+    <string name="debug_loglevel">debug</string>
+    <string name="hello_world_s">Hello, %s</string>
+    <string name="log_level">log</string>
 </resources>

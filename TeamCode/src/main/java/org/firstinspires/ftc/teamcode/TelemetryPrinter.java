@@ -18,21 +18,25 @@ public class TelemetryPrinter {
     }
 
     public void helloWorld(String name) {
-        this.print(String.format("Hello, %s", name));
+        this.print(String.format(opMode.hardwareMap.appContext.getString(R.string.hello_world_s), name));
     }
 
     public void log(String message) {
-        this._log("log", message);
+        this._log(opMode.hardwareMap.appContext.getString(R.string.log_level), message);
     }
 
     public void debug(String message) {
-        this._log("debug", message);
+        this._log(opMode.hardwareMap.appContext.getString(R.string.debug_loglevel), message);
     }
 
     /**
      * Used for error handling only
      */
     public void noop(){}
+
+    public void error() {
+        error(new Exception(), false);
+    }
 
     public void error(Exception e, boolean fatal) {
         String mainCaptionBase = opMode.hardwareMap.appContext.getString(R.string.bsod_caption_base);

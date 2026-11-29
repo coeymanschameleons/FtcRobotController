@@ -55,15 +55,34 @@ public class TeleOp extends RobotOpMode {
         double ly = gamepad1.left_stick_y;
         double rx = -gamepad1.right_stick_x;
         boolean a = gamepad1.a;
+        boolean b = gamepad1.b;
 
         if (gamepad1.y) {
+            telemetryPrinter.log("Resetting IMU...");
             robot.imu.resetYaw();
         }
         if (a && !this.lastAButtonState && !robot.isSpendexerIndexing) {
             robot.isSpendexerIndexing = true;
             robot.timer.reset();
             robot.setPollenWheelPosition(90);
+            telemetryPrinter.log("SPENDEXER!");
+        }
 
+        if (b) {
+            if (robot.getImuYaw() != -35) {
+                if (robot.getImuYaw() < -35) {
+                    while (!(robot.getImuYaw() >= -35)) {
+                        telemetryPrinter.debug(String.format("Yaw: %s", String.valueOf(robot.getImuYaw())));
+                        robot.circle(RobotHardware.CIRCLE_DIRECTIONS.LEFT);
+                    }
+                } else {
+                    while (!(robot.getImuYaw() <= -35)) {
+                        telemetryPrinter.debug(String.format("Yaw: %s", String.valueOf(robot.getImuYaw())));
+                        robot.circle(RobotHardware.CIRCLE_DIRECTIONS.RIGHT);
+                    }
+                    robot.circle(RobotHardware.CIRCLE_DIRECTIONS.NONE);
+                }
+            }
         }
 
         if (Math.abs(ly) > 0.1) {

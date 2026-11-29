@@ -6,6 +6,7 @@ import android.webkit.ConsoleMessage;
 import android.webkit.WebChromeClient;
 import android.webkit.WebView;
 
+import com.qualcomm.hardware.rev.Rev9AxisImuOrientationOnRobot;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -36,6 +37,13 @@ public class RobotHardware {
     private IMU.Parameters parameters = null;
     private ElapsedTime uptime = new ElapsedTime();
     public ElapsedTime timer = new ElapsedTime();
+    
+    public enum CIRCLE_DIRECTIONS {
+        LEFT,
+        RIGHT,
+        NONE
+    }
+    
 
     public RobotHardware(RobotOpMode opMode1) {
         opMode = opMode1;
@@ -63,12 +71,12 @@ public class RobotHardware {
         backLeftDrive = this.getDcMotor("backLeft");
         backRightDrive = this.getDcMotor("backRight");
         spendexerWheel = this.getServo(opMode.hardwareMap.appContext.getString(R.string.pollen_servo));
-        spinner1 = this.getDcMotor("spinner1");
+        spinner1 = this.getDcMotor("spinner");
         // set up imu
         imu = getImu("imu");
-        parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD
+        parameters = new IMU.Parameters(new Rev9AxisImuOrientationOnRobot(
+                Rev9AxisImuOrientationOnRobot.LogoFacingDirection.UP,
+                Rev9AxisImuOrientationOnRobot.I2cPortFacingDirection.RIGHT
         ));
         imu.initialize(parameters);
 
@@ -76,10 +84,18 @@ public class RobotHardware {
 
         frontLeftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
-        backLeftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
+//        backLeftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
         backRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
-        spinner1.setDirection(DcMotorSimple.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
+        spinner1.setDirection(DcMotorSimple.Direction.REVERSE);
         spendexerWheel.setDirection(Servo.Direction.FORWARD);
+
+        frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+
         uptime.reset(); // do not reset after
         timer.reset();
     }
@@ -150,6 +166,26 @@ public class RobotHardware {
         double backRight = ((roty+rotx)-rx) / denominator;
 
         setDrivePowerOnAllFours(frontLeft,frontRight,backLeft,backRight);
+    }
+    
+    public double getImuYaw(){
+        return this.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+    }
+    
+    public void circle(CIRCLE_DIRECTIONS direction) {
+        if (direction == CIRCLE_DIRECTIONS.LEFT) {
+            backLeftDrive.setPower(0.3);
+            frontLeftDrive.setPower(0.3);
+            backRightDrive.setPower(-0.3);
+            frontRightDrive.setPower(-0.3);
+        } else if (direction == CIRCLE_DIRECTIONS.RIGHT) {
+            frontRightDrive.setPower(0.3);
+            backRightDrive.setPower(0.3);
+            backLeftDrive.setPower(-0.3);
+            frontLeftDrive.setPower(-0.3);
+        } else if (direction == CIRCLE_DIRECTIONS.NONE) {
+            
+        }
     }
 
     /**
