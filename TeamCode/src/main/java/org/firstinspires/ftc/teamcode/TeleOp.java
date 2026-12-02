@@ -29,24 +29,25 @@ public class TeleOp extends RobotOpMode {
         } catch (RobotHardwareInitializationFailed e) {
             telemetryPrinter.error(e, true);
         }
-        telemetryPrinter.print("a");
+        super.init();
+        telemetryPrinter.helloWorld(hardwareMap.appContext.getString(R.string.teamname_short));
     }
 
     @Override
     public void init_loop() {
-
         telemetryPrinter.debug(hardwareMap.appContext.getString(R.string.init_loop));
         if (gamepad1.left_stick_x > 0) {
             side = 1;
         } else {
             side = -1;
         }
+        super.init_loop();
     }
 
     @Override
     public void start() {
         telemetryPrinter.print(hardwareMap.appContext.getString(R.string.starting_teleop));
-
+        super.start();
     }
 
     @Override
@@ -59,26 +60,26 @@ public class TeleOp extends RobotOpMode {
         boolean b = gamepad1.b;
 
         if (gamepad1.y) {
-            telemetryPrinter.log("Resetting IMU...");
+            telemetryPrinter.log(hardwareMap.appContext.getString(R.string.resetting_imu));
             robot.imu.resetYaw();
         }
         if (a && !this.lastAButtonState && !robot.isSpendexerIndexing) {
             robot.isSpendexerIndexing = true;
             robot.timer.reset();
             robot.setPollenWheelPosition(90);
-            telemetryPrinter.log("SPENDEXER!");
+            telemetryPrinter.log(hardwareMap.appContext.getString(R.string.pollen_intake_msg));
         }
 
         if (b) {
             if (robot.getImuYaw() != -35) {
                 if (robot.getImuYaw() < -35) {
                     while (!(robot.getImuYaw() >= -35)) {
-                        telemetryPrinter.debug(String.format("Yaw: %s", String.valueOf(robot.getImuYaw())));
+                        telemetryPrinter.debug(String.format(hardwareMap.appContext.getString(R.string.yaw_s), String.valueOf(robot.getImuYaw())));
                         robot.circle(RobotHardware.CIRCLE_DIRECTIONS.LEFT);
                     }
                 } else {
                     while (!(robot.getImuYaw() <= -35)) {
-                        telemetryPrinter.debug(String.format("Yaw: %s", String.valueOf(robot.getImuYaw())));
+                        telemetryPrinter.debug(String.format(hardwareMap.appContext.getString(R.string.yaw_s), String.valueOf(robot.getImuYaw())));
                         robot.circle(RobotHardware.CIRCLE_DIRECTIONS.RIGHT);
                     }
                     robot.circle(RobotHardware.CIRCLE_DIRECTIONS.NONE);
@@ -108,6 +109,7 @@ public class TeleOp extends RobotOpMode {
             this.turn = 0;
         }
 
+        super.loop();
         if (robot.isSpendexerIndexing) {
             if (robot.timer.seconds() >= SharedConstants.ROTATION_DURATION_SEC) {
                 // Stop spinning exactly at 90 degrees
@@ -125,5 +127,6 @@ public class TeleOp extends RobotOpMode {
     @Override
     public void stop() {
         telemetryPrinter.print(hardwareMap.appContext.getString(R.string.stopping_teleop));
+        super.stop();
     }
 }

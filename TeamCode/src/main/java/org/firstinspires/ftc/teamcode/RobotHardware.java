@@ -1,22 +1,12 @@
 package org.firstinspires.ftc.teamcode;
 
-import android.annotation.SuppressLint;
-import android.app.Activity;
-import android.webkit.ConsoleMessage;
-import android.webkit.WebChromeClient;
-import android.webkit.WebView;
-
 import com.qualcomm.hardware.rev.Rev9AxisImuOrientationOnRobot;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.robotcore.util.Range;
 import com.qualcomm.robotcore.hardware.IMU;
 
-import org.firstinspires.ftc.robotcontroller.internal.FtcRobotControllerActivity;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 import java.util.Arrays;
@@ -31,7 +21,6 @@ public class RobotHardware {
     private DcMotor backLeftDrive   = null;
     private DcMotor backRightDrive  = null;
     private DcMotor spinner1 = null;
-    private Servo spendexerWheel = null;
     public boolean isSpendexerIndexing = false;
     IMU imu = null;
     private IMU.Parameters parameters = null;
@@ -66,13 +55,13 @@ public class RobotHardware {
 
     private void _init() throws Exception {
         // set up motors
-        frontLeftDrive = this.getDcMotor("frontLeft");
-        frontRightDrive = this.getDcMotor("frontRight");
-        backLeftDrive = this.getDcMotor("backLeft");
-        backRightDrive = this.getDcMotor("backRight");
-        spinner1 = this.getDcMotor("spinner");
+        frontLeftDrive = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.hw_frontleftdrive));
+        frontRightDrive = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.frontrightdrive));
+        backLeftDrive = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.backleftdrive));
+        backRightDrive = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.backrightdrive));
+        spinner1 = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.spinner1));
         // set up imu
-        imu = getImu("imu");
+        imu = getImu(opMode.hardwareMap.appContext.getString(R.string.imuname));
         parameters = new IMU.Parameters(new Rev9AxisImuOrientationOnRobot(
                 Rev9AxisImuOrientationOnRobot.LogoFacingDirection.UP,
                 Rev9AxisImuOrientationOnRobot.I2cPortFacingDirection.RIGHT
@@ -83,7 +72,6 @@ public class RobotHardware {
 
         frontLeftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
-//        backLeftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
         backRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
         backRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
         spinner1.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -122,17 +110,14 @@ public class RobotHardware {
     }
 
     public void setPollenWheelPosition(double angle) {
-//        spendexerWheel.setPosition((angle - 180) / 360);
-        return;
+        spinner1.setPower((angle - 180) / 360);
     }
 
     public double getPollenWheelPosition(){
-//        double rawPosition = spendexerWheel.getPosition();
-//        double _360degPosition = rawPosition * 360;
-//        double _180degPosition;
-//        _180degPosition = _360degPosition - 180;
-//
-//        return _180degPosition;
+        double rawPower = (double)spinner1.getPower();
+        double _360degPosition = rawPower * 360;
+        double _180degPosition;
+        _180degPosition = _360degPosition - 180;
         return 0;
     }
 
@@ -184,7 +169,10 @@ public class RobotHardware {
             backLeftDrive.setPower(-0.3);
             frontLeftDrive.setPower(-0.3);
         } else if (direction == CIRCLE_DIRECTIONS.NONE) {
-            
+            frontLeftDrive.setPower(0);
+            backLeftDrive.setPower(0);
+            backRightDrive.setPower(0);
+            frontRightDrive.setPower(0);
         }
     }
 

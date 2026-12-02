@@ -8,8 +8,11 @@ public class ContactChameleon {
     protected static int teamNumber = 32497;
     protected static String copyrightInfo = "Licensed under the GNU Affero General Public License version 3";
     protected static String email = "ravenainnovationstation@gmail.com";
+    private static RobotOpMode opMode;
 
-    ContactChameleon(){}
+    ContactChameleon(RobotOpMode opMode1){
+        opMode = opMode1;
+    }
 
     public String getTeamName() {
         return teamName;
@@ -28,7 +31,7 @@ public class ContactChameleon {
     }
 
     public String getContactInfo(){
-        return String.format("%s\nTeam number: %s\nTeam email: %s", this.getCopyrightInfo(), this.getTeamNumber(), this.getEmail());
+        return String.format(opMode.hardwareMap.appContext.getString(R.string.template_s_team_number_s_team_email_s), this.getCopyrightInfo(), this.getTeamNumber(), this.getEmail());
     }
 
 }

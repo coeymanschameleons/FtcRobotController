@@ -20,7 +20,6 @@
     <string name="starting_automode">Starting AutoMode...</string>
     <string name="chameleons_on_the_bot">Chameleons on the bot</string>
     <string name="stopping_automode">Stopping AutoMode...</string>
-    <string name="pollen_servo">spindexer</string>
     <string name="indexing_status_s">Indexing status: %s</string>
     <string name="moving">Moving</string>
     <string name="ready">Ready</string>
@@ -29,4 +28,19 @@
     <string name="debug_loglevel">debug</string>
     <string name="hello_world_s">Hello, %s</string>
     <string name="log_level">log</string>
+    <string name="hw_frontleftdrive" translatable="false">frontLeft</string>
+    <string name="frontrightdrive" translatable="false">frontRight</string>
+    <string name="backleftdrive" translatable="false">backLeft</string>
+    <string name="backrightdrive" translatable="false">backRight</string>
+    <string name="spinner1" translatable="false">spinner</string>
+    <string name="imuname" translatable="false">imu</string>
+    <string name="resetting_imu">Resetting IMU...</string>
+    <string name="pollen_intake_msg">SPENDEXER!</string>
+    <string name="yaw_s">Yaw: %s</string>
+    <string name="template_ssns">%s: %s\n%s</string>
+    <string name="error">error</string>
+    <string name="template_ss">%s: %s</string>
+    <string name="line_begin"><![CDATA[>]]></string>
+    <string name="template_s_team_number_s_team_email_s">%s\nTeam number: %s\nTeam email: %s</string>
+    <string name="processing_extension_s">Processing extension: %s</string>
 </resources>
