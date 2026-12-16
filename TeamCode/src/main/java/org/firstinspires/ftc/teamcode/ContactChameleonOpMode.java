@@ -9,7 +9,7 @@ public class ContactChameleonOpMode extends RobotOpMode {
     private ContactChameleon chameleon = null;
 
     public void init() {
-        chameleon = new ContactChameleon();
+        chameleon = new ContactChameleon(this);
     }
 
     public void start() {

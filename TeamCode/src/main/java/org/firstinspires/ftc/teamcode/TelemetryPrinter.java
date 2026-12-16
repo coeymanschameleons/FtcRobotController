@@ -10,29 +10,33 @@ public class TelemetryPrinter {
     public TelemetryPrinter(OpMode opMode1) {opMode = opMode1;}
 
     public void print(String input){
-        opMode.telemetry.addData(">", input);
+        opMode.telemetry.addData(opMode.hardwareMap.appContext.getString(R.string.line_begin), input);
     }
 
     private void _log(String level, String message) {
-        this.print(String.format("%s: %s", level.toUpperCase(), message));
+        this.print(String.format(opMode.hardwareMap.appContext.getString(R.string.template_ss), level.toUpperCase(), message));
     }
 
     public void helloWorld(String name) {
-        this.print(String.format("Hello, %s", name));
+        this.print(String.format(opMode.hardwareMap.appContext.getString(R.string.hello_world_s), name));
     }
 
     public void log(String message) {
-        this._log("log", message);
+        this._log(opMode.hardwareMap.appContext.getString(R.string.log_level), message);
     }
 
     public void debug(String message) {
-        this._log("debug", message);
+        this._log(opMode.hardwareMap.appContext.getString(R.string.debug_loglevel), message);
     }
 
     /**
      * Used for error handling only
      */
     public void noop(){}
+
+    public void error() {
+        error(new Exception(), false);
+    }
 
     public void error(Exception e, boolean fatal) {
         String mainCaptionBase = opMode.hardwareMap.appContext.getString(R.string.bsod_caption_base);
@@ -48,14 +52,10 @@ public class TelemetryPrinter {
         String type = e.getClass().getName();
         String cause = e.getMessage();
         String trace = Arrays.toString(e.getStackTrace());
-        String message = String.format("%s: %s\n%s", type, cause, trace);
-        this._log("error", message);
+        String message = String.format(opMode.hardwareMap.appContext.getString(R.string.template_ssns), type, cause, trace);
+        this._log(opMode.hardwareMap.appContext.getString(R.string.error), message);
 
-        if (fatal) {
-            while (true) {
-                noop();
-            }
-        }
+        do noop(); while (fatal); // it's fine, this is supposed to make sure it won't start a fire
     }
 
 }
