@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import android.annotation.SuppressLint;
+
 /**
  * This is where contact info constants go
  */
@@ -30,6 +32,7 @@ public class ContactChameleon {
         return email;
     }
 
+    @SuppressLint("StringFormatMatches")
     public String getContactInfo(){
         return String.format(opMode.hardwareMap.appContext.getString(R.string.template_s_team_number_s_team_email_s), this.getCopyrightInfo(), this.getTeamNumber(), this.getEmail());
     }
