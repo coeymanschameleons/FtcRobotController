@@ -4,6 +4,8 @@ import com.qualcomm.hardware.rev.Rev9AxisImuOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
+import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.hardware.IMU;
 
@@ -20,7 +22,8 @@ public class RobotHardware {
     private DcMotor frontRightDrive  = null;
     private DcMotor backLeftDrive   = null;
     private DcMotor backRightDrive  = null;
-    private DcMotor spinner1 = null;
+    private Servo spinner1 = null;
+    private NormalizedColorSensor colorSensor = null;
     public boolean isSpendexerIndexing = false;
     IMU imu = null;
     private IMU.Parameters parameters = null;
@@ -53,13 +56,23 @@ public class RobotHardware {
         return imu2;
     }
 
+    private NormalizedColorSensor getColorSensor(String id) {
+        final NormalizedColorSensor sensor = opMode.hardwareMap.get(NormalizedColorSensor.class, id);
+        return sensor;
+    }
+
     private void _init() throws Exception {
         // set up motors
         frontLeftDrive = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.hw_frontleftdrive));
         frontRightDrive = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.frontrightdrive));
         backLeftDrive = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.backleftdrive));
         backRightDrive = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.backrightdrive));
-        spinner1 = this.getDcMotor(opMode.hardwareMap.appContext.getString(R.string.spinner1));
+        boolean initColorSensor = opMode.hardwareMap.appContext.getString(R.string.enableColorSensor).equals("true");
+        if (initColorSensor){
+            colorSensor = this.getColorSensor(opMode.hardwareMap.appContext.getString(R.string.colorsensor_hw));
+        }
+        spinner1 = this.getServo(opMode.hardwareMap.appContext.getString(R.string.spinner1));
+
         // set up imu
         imu = getImu(opMode.hardwareMap.appContext.getString(R.string.imuname));
         parameters = new IMU.Parameters(new Rev9AxisImuOrientationOnRobot(
@@ -74,7 +87,7 @@ public class RobotHardware {
         frontRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
         backRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
         backRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
-        spinner1.setDirection(DcMotorSimple.Direction.REVERSE);
+        spinner1.setDirection(Servo.Direction.FORWARD);
 
         frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -110,15 +123,11 @@ public class RobotHardware {
     }
 
     public void setPollenWheelPosition(double angle) {
-        spinner1.setPower((angle - 180) / 360);
+        spinner1.setPosition(angle);
     }
 
     public double getPollenWheelPosition(){
-        double rawPower = (double)spinner1.getPower();
-        double _360degPosition = rawPower * 360;
-        double _180degPosition;
-        _180degPosition = _360degPosition - 180;
-        return 0;
+        return (double)spinner1.getPosition();
     }
 
     public void driveRobot(double drive, double turn) {
@@ -174,6 +183,11 @@ public class RobotHardware {
             backRightDrive.setPower(0);
             frontRightDrive.setPower(0);
         }
+    }
+
+    public NormalizedRGBA senseColor(){
+        final NormalizedRGBA color = this.colorSensor.getNormalizedColors();
+        return color;
     }
 
     /**

@@ -32,7 +32,7 @@
     <string name="frontrightdrive" translatable="false">frontRight</string>
     <string name="backleftdrive" translatable="false">backLeft</string>
     <string name="backrightdrive" translatable="false">backRight</string>
-    <string name="spinner1" translatable="false">spinner</string>
+    <string name="spinner1" translatable="false">spindexer</string>
     <string name="imuname" translatable="false">imu</string>
     <string name="resetting_imu">Resetting IMU...</string>
     <string name="pollen_intake_msg">SPENDEXER!</string>
@@ -43,4 +43,6 @@
     <string name="line_begin"><![CDATA[>]]></string>
     <string name="template_s_team_number_s_team_email_s">%s\nTeam number: %s\nTeam email: %s</string>
     <string name="processing_extension_s">Processing extension: %s</string>
+    <string name="colorsensor_hw">colorSensor</string>
+    <string name="enableColorSensor">true</string>
 </resources>
